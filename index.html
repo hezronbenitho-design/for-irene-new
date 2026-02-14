@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For Irene ❤️</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: url('irene.jpg') no-repeat center center fixed;
+      background-size: cover;
+      font-family: 'Dancing Script', 'Segoe UI', cursive, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Soft romantic overlay */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at center, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.5) 100%);
+      z-index: 1;
+    }
+
+    /* Falling hearts container */
+    .hearts-container {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 2;
+      overflow: hidden;
+    }
+
+    .heart {
+      position: absolute;
+      top: -10vh;
+      font-size: 20px;
+      color: rgba(255, 80, 120, 0.9);
+      animation: fall 8s linear infinite;
+      text-shadow: 0 0 15px rgba(255, 20, 147, 0.9);
+      filter: drop-shadow(0 0 5px rgba(255,255,255,0.5));
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Main content */
+    .content {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      width: 90%;
+      max-width: 700px;
+      padding: 20px;
+    }
+
+    /* Hint text */
+    .hint {
+      color: white;
+      font-size: 24px;
+      text-shadow: 0 0 20px rgba(255, 105, 180, 0.9), 0 0 40px rgba(255,20,147,0.7);
+      margin-bottom: 30px;
+      font-family: 'Dancing Script', cursive;
+      background: rgba(0,0,0,0.2);
+      padding: 10px 30px;
+      border-radius: 50px;
+      backdrop-filter: blur(5px);
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.3);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.05); text-shadow: 0 0 30px rgba(255,105,180,1); }
+      100% { transform: scale(1); }
+    }
+
+    /* REALISTIC FLOWER */
+    .realistic-flower {
+      position: relative;
+      width: 280px;
+      height: 280px;
+      margin: 0 auto 40px;
+      cursor: pointer;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,0.3));
+      transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .realistic-flower:hover {
+      transform: scale(1.05);
+    }
+
+    .realistic-flower:active {
+      transform: scale(0.98);
+    }
+
+    /* Flower stem */
+    .stem {
+      position: absolute;
+      width: 12px;
+      height: 140px;
+      background: linear-gradient(90deg, #2e7d32, #4caf50, #2e7d32);
+      bottom: -60px;
+      left: 50%;
+      transform: translateX(-50%);
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      z-index: 1;
+    }
+
+    .stem::before {
+      content: '';
+      position: absolute;
+      width: 25px;
+      height: 25px;
+      background: linear-gradient(135deg, #4caf50, #2e7d32);
+      border-radius: 50%;
+      top: 20px;
+      left: -8px;
+      transform: rotate(45deg);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .stem::after {
+      content: '';
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: linear-gradient(135deg, #4caf50, #2e7d32);
+      border-radius: 50%;
+      top: 60px;
+      left: 15px;
+      transform: rotate(-20deg);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    /* Flower head container */
+    .flower-head {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      animation: sway 6s ease-in-out infinite;
+      transform-origin: bottom center;
+    }
+
+    @keyframes sway {
+      0%, 100% { transform: rotate(-2deg); }
+      50% { transform: rotate(2deg); }
+    }
+
+    /* Outer petals */
+    .petal-outer {
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      background: radial-gradient(circle at 30% 30%, #ff69b4, #c2185b);
+      border-radius: 70% 30% 60% 40% / 50% 60% 40% 50%;
+      transform-origin: center;
+      box-shadow: 0 5px 20px rgba(180, 20, 100, 0.6), inset -5px -5px 15px rgba(0,0,0,0.2), inset 5px 5px 25px rgba(255,255,255,0.5);
+      border: 1px solid rgba(255,255,255,0.3);
+      opacity: 0.95;
+    }
+
+    .petal-outer:nth-child(1) {
+      top: 20px;
+      left: 50px;
+      transform: rotate(-20deg);
+      background: radial-gradient(circle at 40% 30%, #ff8ab5, #b2226a);
+    }
+
+    .petal-outer:nth-child(2) {
+      top: 30px;
+      right: 40px;
+      transform: rotate(40deg);
+      background: radial-gradient(circle at 30% 40%, #ff7aa5, #b2226a);
+      width: 125px;
+      height: 125px;
+    }
+
+    .petal-outer:nth-child(3) {
+      bottom: 40px;
+      left: 30px;
+      transform: rotate(-70deg);
+      background: radial-gradient(circle at 40% 40%, #ff7aa5, #a0205a);
+      width: 140px;
+      height: 140px;
+    }
+
+    .petal-outer:nth-child(4) {
+      bottom: 30px;
+      right: 20px;
+      transform: rotate(80deg);
+      background: radial-gradient(circle at 30% 30%, #ff8ab5, #b2226a);
+      width: 135px;
+      height: 135px;
+    }
+
+    /* Middle petals */
+    .petal-middle {
+      position: absolute;
+      width: 100px;
+      height: 100px;
+      background: radial-gradient(circle at 40% 40%, #ff4790, #9e1e5a);
+      border-radius: 60% 40% 50% 50% / 40% 60% 40% 60%;
+      transform-origin: center;
+      box-shadow: 0 3px 15px rgba(150, 20, 80, 0.7), inset -3px -3px 10px rgba(0,0,0,0.2), inset 3px 3px 15px rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    .petal-middle:nth-child(5) {
+      top: 60px;
+      left: 70px;
+      transform: rotate(-5deg);
+    }
+
+    .petal-middle:nth-child(6) {
+      top: 70px;
+      right: 60px;
+      transform: rotate(15deg);
+      background: radial-gradient(circle at 30% 30%, #ff5b9e, #8e1a52);
+    }
+
+    .petal-middle:nth-child(7) {
+      bottom: 60px;
+      left: 60px;
+      transform: rotate(-45deg);
+      width: 110px;
+      height: 110px;
+    }
+
+    .petal-middle:nth-child(8) {
+      bottom: 70px;
+      right: 50px;
+      transform: rotate(55deg);
+    }
+
+    /* Inner petals */
+    .petal-inner {
+      position: absolute;
+      width: 70px;
+      height: 70px;
+      background: radial-gradient(circle at 45% 35%, #ff2b7a, #7a174a);
+      border-radius: 50% 50% 40% 60% / 60% 40% 60% 40%;
+      transform-origin: center;
+      box-shadow: 0 2px 10px rgba(130, 0, 60, 0.9), inset -2px -2px 8px rgba(0,0,0,0.3), inset 2px 2px 12px rgba(255,255,255,0.3);
+      border: 1px solid rgba(255,200,220,0.3);
+    }
+
+    .petal-inner:nth-child(9) {
+      top: 85px;
+      left: 90px;
+      transform: rotate(-10deg);
+    }
+
+    .petal-inner:nth-child(10) {
+      top: 90px;
+      right: 85px;
+      transform: rotate(10deg);
+    }
+
+    .petal-inner:nth-child(11) {
+      bottom: 85px;
+      left: 85px;
+      transform: rotate(30deg);
+    }
+
+    .petal-inner:nth-child(12) {
+      bottom: 90px;
+      right: 80px;
+      transform: rotate(-30deg);
+    }
+
+    /* Flower center */
+    .flower-center-detailed {
+      position: absolute;
+      width: 65px;
+      height: 65px;
+      background: radial-gradient(circle at 30% 30%, #ffd700, #b8860b, #8b6912);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 30px #ffaa00, 0 0 60px #ff5500, inset -5px -5px 15px #684d00;
+      z-index: 20;
+      border: 3px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* Stamen */
+    .stamen {
+      position: absolute;
+      width: 8px;
+      height: 18px;
+      background: radial-gradient(#ffd700, #cc8800);
+      border-radius: 40%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 
+        -10px -8px 0 #ffaa33,
+        10px -6px 0 #ffaa33,
+        -12px 8px 0 #ffaa33,
+        12px 10px 0 #ffaa33,
+        -4px 15px 0 #ffaa33,
+        5px -15px 0 #ffaa33,
+        -15px -2px 0 #ffaa33,
+        15px 2px 0 #ffaa33;
+      z-index: 21;
+    }
+
+    /* Message box */
+    .message-box {
+      background: rgba(255, 240, 245, 0.9);
+      backdrop-filter: blur(15px);
+      -webkit-backdrop-filter: blur(15px);
+      border-radius: 60px 20px 60px 20px;
+      padding: 40px 30px;
+      margin-top: 40px;
+      box-shadow: 0 30px 50px rgba(0,0,0,0.4), inset 0 0 50px rgba(255,255,255,0.6);
+      border: 2px solid rgba(255, 255, 255, 0.7);
+      display: none;
+      animation: fadeInUp 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      position: relative;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Message sections */
+    .section {
+      font-family: 'Dancing Script', cursive;
+      font-size: 28px;
+      line-height: 1.7;
+      color: #9e1e5a;
+      text-shadow: 0 0 15px #ffb6c1;
+      margin-bottom: 30px;
+      padding: 0 15px;
+      position: relative;
+    }
+
+    .section.highlight {
+      font-size: 34px;
+      color: #d42b6e;
+      font-weight: bold;
+      background: rgba(255, 223, 235, 0.5);
+      border-radius: 50px;
+      padding: 20px;
+      box-shadow: 0 0 40px rgba(255,105,180,0.5);
+      border: 1px solid rgba(255,255,255,0.5);
+    }
+
+    .divider {
+      font-size: 40px;
+      color: #ff69b4;
+      margin: 15px 0;
+      opacity: 0.8;
+      text-shadow: 0 0 20px #ff1493;
+      letter-spacing: 10px;
+    }
+
+    .close-btn {
+      background: linear-gradient(145deg, #ff69b4, #ff1493);
+      border: none;
+      color: white;
+      font-size: 30px;
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      cursor: pointer;
+      margin-top: 20px;
+      box-shadow: 0 10px 25px rgba(255,20,147,0.6), 0 0 30px rgba(255,255,255,0.3);
+      transition: 0.3s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid white;
+    }
+
+    .close-btn:hover {
+      transform: scale(1.15) rotate(90deg);
+      background: linear-gradient(145deg, #ff1493, #ff69b4);
+    }
+
+    /* Music note indicator */
+    .music-note {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      color: rgba(255,255,255,0.7);
+      font-size: 20px;
+      background: rgba(255,105,180,0.3);
+      padding: 10px 15px;
+      border-radius: 30px;
+      backdrop-filter: blur(5px);
+      z-index: 100;
+      animation: musicPulse 2s infinite;
+    }
+
+    @keyframes musicPulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.1); color: white; }
+      100% { transform: scale(1); }
+    }
+
+    /* Google Font */
+    @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap');
+  </style>
+</head>
+<body>
+  <!-- Falling hearts -->
+  <div class="hearts-container" id="heartsContainer"></div>
+
+  <!-- Music note indicator (optional) -->
+  <div class="music-note" id="musicNote">🎵 Music plays when flower blooms</div>
+
+  <!-- Main content -->
+  <div class="content">
+    <!-- Hint -->
+    <div class="hint">✨ Gently touch the flower ✨</div>
+
+    <!-- Realistic flower -->
+    <div class="realistic-flower" id="flower">
+      <div class="flower-head">
+        <!-- Outer petals -->
+        <div class="petal-outer"></div>
+        <div class="petal-outer"></div>
+        <div class="petal-outer"></div>
+        <div class="petal-outer"></div>
+        
+        <!-- Middle petals -->
+        <div class="petal-middle"></div>
+        <div class="petal-middle"></div>
+        <div class="petal-middle"></div>
+        <div class="petal-middle"></div>
+        
+        <!-- Inner petals -->
+        <div class="petal-inner"></div>
+        <div class="petal-inner"></div>
+        <div class="petal-inner"></div>
+        <div class="petal-inner"></div>
+        
+        <!-- Center -->
+        <div class="flower-center-detailed">
+          <div class="stamen"></div>
+        </div>
+      </div>
+      <!-- Stem -->
+      <div class="stem"></div>
+    </div>
+
+    <!-- Message box -->
+    <div class="message-box" id="messageBox">
+      <!-- Section 1 -->
+      <div class="section">
+        I want to be forever with you,<br>
+        Walk with you through every sunrise and sunset,<br>
+        Hold your hand through all joys and sorrows,
+      </div>
+      <div class="divider">🌹 ❤️ 🌹</div>
+      
+      <!-- Section 2 -->
+      <div class="section">
+        Laugh with you, cry with you, and dream with you,<br>
+        Grow older together while our love grows stronger,
+      </div>
+      <div class="divider">🌹 ❤️ 🌹</div>
+      
+      <!-- Section 3 -->
+      <div class="section highlight">
+        And cherish every moment as if it's our first.<br><br>
+        i love you irene, i need you the most
+      </div>
+
+      <!-- Close button -->
+      <button class="close-btn" id="closeBtn">✕</button>
+    </div>
+
+    <!-- Audio player for song -->
+    <audio id="bg-music" loop preload="auto">
+      <!-- IMPORTANT: Change this to match your audio file name -->
+      <source src="love-song.mp3" type="audio/mpeg">
+      <!-- If you have an M4A file, add this line instead: -->
+      <!-- <source src="love-song.m4a" type="audio/mp4"> -->
+      Your browser does not support the audio element.
+    </audio>
+  </div>
+
+  <script>
+    // Create falling hearts
+    function createHearts() {
+      const container = document.getElementById('heartsContainer');
+      for (let i = 0; i < 40; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = ['❤️', '💖', '💗', '💓', '💕'][Math.floor(Math.random() * 5)];
+        const size = Math.floor(Math.random() * 25 + 15);
+        const left = Math.random() * 100;
+        const duration = Math.random() * 6 + 5;
+        const delay = Math.random() * 5;
+        
+        heart.style.left = left + '%';
+        heart.style.fontSize = size + 'px';
+        heart.style.animationDuration = duration + 's';
+        heart.style.animationDelay = delay + 's';
+        container.appendChild(heart);
+      }
+    }
+    createHearts();
+
+    // Flower click toggles message AND plays music
+    const flower = document.getElementById('flower');
+    const messageBox = document.getElementById('messageBox');
+    const closeBtn = document.getElementById('closeBtn');
+    const audio = document.getElementById('bg-music');
+    const musicNote = document.getElementById('musicNote');
+
+    // Variable to track if audio has started
+    let audioStarted = false;
+
+    function showMessage() {
+      messageBox.style.display = 'block';
+      
+      // Play music when message opens (only once)
+      if (!audioStarted) {
+        audio.play()
+          .then(() => {
+            audioStarted = true;
+            musicNote.style.opacity = '0.5';
+            musicNote.innerHTML = '🎵 Music playing...';
+          })
+          .catch(error => {
+            console.log('Autoplay failed:', error);
+            musicNote.innerHTML = '🎵 Tap flower to play music';
+          });
+      }
+    }
+
+    function hideMessage() {
+      messageBox.style.display = 'none';
+    }
+
+    flower.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (messageBox.style.display === 'none' || messageBox.style.display === '') {
+        showMessage();
+        // Add spark animation
+        flower.style.transform = 'scale(1.1)';
+        setTimeout(() => { flower.style.transform = ''; }, 300);
+      } else {
+        hideMessage();
+      }
+    });
+
+    closeBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      hideMessage();
+    });
+
+    // Optional: Pause music when closing? Uncomment if you want
+    /*
+    closeBtn.addEventListener('click', function() {
+      audio.pause();
+      audioStarted = false;
+    });
+    */
+  </script>
+</body>
+</html>
